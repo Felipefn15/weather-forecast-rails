@@ -1,0 +1,27 @@
+<div class="index-container">
+    <div class="form-container">
+        <h1>Weather Forecast</h1>
+        
+        <% if @error %>
+            <div class="error">
+                <%= @error %>
+            </div>
+        <% end %>
+        
+        <%= form_with url: forecast_path, method: :post, local: true do |form| %>
+            <div class="form-group">
+                <%= form.label :address, "Enter Address with Zip Code:" %>
+                <%= form.text_field :address, placeholder: "e.g., 123 Main St, New York, NY 10001", required: true %>
+            </div>
+            
+            <%= form.submit "Get Weather Forecast" %>
+        <% end %>
+        
+        <div class="example">
+            <strong>Examples:</strong><br>
+            • 123 Main St, New York, NY 10001<br>
+            • 456 Oak Ave, Los Angeles, CA 90210<br>
+            • 789 Pine St, Chicago, IL 60601
+        </div>
+    </div>
+</div>

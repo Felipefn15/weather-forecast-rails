@@ -1,0 +1,68 @@
+<div class="container">
+    <div class="header">
+        <h1>Weather Forecast</h1>
+        <div class="location">
+            <%= @forecast[:location][:city] %>, <%= @forecast[:location][:country] %> <%= @forecast[:location][:zip_code] %>
+        </div>
+        
+        <% if @from_cache %>
+            <div class="cache-indicator">
+                Data loaded from cache
+            </div>
+        <% end %>
+    </div>
+    
+    <div class="current-weather">
+        <div class="temperature">
+            <%= @forecast[:current][:temperature] %>°F
+        </div>
+        <div class="description">
+            <%= @forecast[:current][:description] %>
+        </div>
+        
+        <div class="weather-details">
+            <div class="detail-card">
+                <div class="detail-label">High</div>
+                <div class="detail-value"><%= @forecast[:current][:high] %>°F</div>
+            </div>
+            <div class="detail-card">
+                <div class="detail-label">Low</div>
+                <div class="detail-value"><%= @forecast[:current][:low] %>°F</div>
+            </div>
+            <div class="detail-card">
+                <div class="detail-label">Humidity</div>
+                <div class="detail-value"><%= @forecast[:current][:humidity] %>%</div>
+            </div>
+            <div class="detail-card">
+                <div class="detail-label">Wind Speed</div>
+                <div class="detail-value"><%= @forecast[:current][:wind_speed] %> mph</div>
+            </div>
+        </div>
+    </div>
+    
+    <% if @forecast[:forecast] && @forecast[:forecast].any? %>
+        <div class="forecast-section">
+            <h2 class="forecast-title">5-Day Forecast</h2>
+            <div class="forecast-grid">
+                <% @forecast[:forecast].each do |day| %>
+                    <div class="forecast-day">
+                        <div class="forecast-date">
+                            <%= Date.parse(day[:date]).strftime('%A, %b %d') %>
+                        </div>
+                        <div class="forecast-temps">
+                            <span class="forecast-high"><%= day[:high] %>°F</span>
+                            <span class="forecast-low"><%= day[:low] %>°F</span>
+                        </div>
+                        <div class="forecast-desc">
+                            <%= day[:description] %>
+                        </div>
+                    </div>
+                <% end %>
+            </div>
+        </div>
+    <% end %>
+    
+    <div style="text-align: center;">
+        <%= link_to "← Back to Search", root_path, class: "back-button" %>
+    </div>
+</div>
